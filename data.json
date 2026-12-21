@@ -1,19 +1,22 @@
 {
   "_meta": {
     "uf": "MT",
-    "updated_at": "2026-05-15T15:12:58",
-    "rreo_current_period": "2026/1",
+    "updated_at": "2026-12-21T12:32:33",
+    "rreo_current_period": "2026/5",
     "rreo_closed_period": "2025/6",
-    "rgf_period": "2025/3",
-    "populacao_year": 2024,
-    "populacao_mt": 3836399,
+    "rgf_period": "2026/2",
+    "rgf_closed_period": "2025/3",
+    "capag_year": 2026,
+    "clp_ano": "2025",
+    "populacao_year": 2025,
+    "populacao_mt": 3893659,
     "capag_nota_consolidada": "A+",
     "clp_pos_geral": "3º (↓1 vs 2024)",
     "raw_siconfi": {
       "rreo_current": {
-        "orcamento_total_dotacao": 40792580503,
-        "investimento_liquidado": 199944417.61,
-        "receita_impostos_realizada": 3182355287.68
+        "orcamento_total_dotacao": 48597929156.79,
+        "investimento_liquidado": 3796884234.71,
+        "receita_impostos_realizada": 17214726853.55
       },
       "rreo_closed": {
         "orcamento_total_dotacao": 45962617273.75,
@@ -21,6 +24,12 @@
         "receita_impostos_realizada": 19015574410.61
       },
       "rgf_dtp": {
+        "rcl": 39167258573.68,
+        "rcl_ajustada": 38839487610.68,
+        "despesa_pessoal_total": null,
+        "pct_pessoal_rcl_ajustada": 37.51
+      },
+      "rgf_dtp_closed": {
         "rcl": 37257271565.12,
         "rcl_ajustada": 37063711759.12,
         "despesa_pessoal_total": null,
@@ -51,14 +60,14 @@
   "kpis": [
     {
       "chave": "orcamento_df",
-      "valor_bilhoes": "R$ 40,8 bi",
-      "sub": "Dotação atualizada 2026 (RREO 1º bim)",
+      "valor_bilhoes": "R$ 48,6 bi",
+      "sub": "Dotação atualizada 2026 (RREO 5º bim)",
       "cor": "blue"
     },
     {
       "chave": "investimento_rcl",
       "valor_bilhoes": "12,1%",
-      "sub": "7º lugar no Brasil",
+      "sub": "7º lugar no Brasil em 2025",
       "cor": "amber"
     },
     {
@@ -70,7 +79,7 @@
     {
       "chave": "caixa",
       "valor_bilhoes": "R$ 5,5 bi",
-      "sub": "Disponibilidade líquida — dez/2025",
+      "sub": "Disponibilidade líquida em dez/2025",
       "cor": "green"
     },
     {
@@ -282,25 +291,25 @@
       "indicador": "Endividamento (% da RCL)",
       "nota": "A",
       "badge": "green",
-      "valor": "15,55%",
-      "obs": "Para nota A: < 60%",
+      "valor": "11,90%",
+      "obs": "Nota A: abaixo de 60%",
       "conceito": "Mede a dívida consolidada do estado em relação à receita corrente líquida. Quanto menor, melhor. Abaixo de 60% da RCL = nota A."
     },
     {
       "indicador": "Poupança Corrente (Despesa/Receita)",
       "nota": "A",
       "badge": "green",
-      "valor": "82,38%",
-      "obs": "Para nota B: < 95%",
-      "conceito": "Mede quanto das receitas correntes é consumido pelas despesas correntes. Acima de 95% significa que o estado gasta quase tudo que arrecada só para se manter, sem sobrar para investir."
+      "valor": "84,06%",
+      "obs": "Nota A: abaixo de 85%",
+      "conceito": "Despesas correntes sobre receitas correntes ajustadas. Quanto mais perto de 100%, menos sobra para investir. Nota A: abaixo de 85%; B: entre 85% e 95%; C: 95% ou mais."
     },
     {
-      "indicador": "Liquidez Relativa (Dívida/RCL)",
+      "indicador": "Liquidez Relativa (Caixa livre/RCL)",
       "nota": "A",
       "badge": "green",
-      "valor": "9,63%",
-      "obs": "Para nota A: ≥ 5%",
-      "conceito": "Mede se o estado tem recursos disponíveis em caixa para honrar suas obrigações de curto prazo."
+      "valor": "7,00%",
+      "obs": "Nota A: 5% ou mais",
+      "conceito": "Disponibilidade de caixa menos obrigações financeiras, em % da RCL. Mede se o estado tem recursos livres em caixa para honrar compromissos de curto prazo. Nota A: 5% ou mais; B: entre 0% e 5%; C: negativo."
     }
   ],
   "capag_historico": [
@@ -359,12 +368,19 @@
       "poupanca": "A",
       "liquidez": "A",
       "consolidado": "A+"
+    },
+    {
+      "ano": "2026",
+      "endividamento": "A",
+      "poupanca": "A",
+      "liquidez": "A",
+      "consolidado": "A+"
     }
   ],
   "pessoal": [
     {
       "chave": "atual_pct",
-      "valor": 36.28
+      "valor": 37.51
     },
     {
       "chave": "alerta_pct",
@@ -380,7 +396,7 @@
     },
     {
       "chave": "rcl_bi",
-      "valor": 37.26
+      "valor": 39.17
     }
   ],
   "clp_ranking": [

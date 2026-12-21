@@ -64,7 +64,7 @@ def build_capag_current(capag_history_dict, year):
             "conceito": "Mede quanto das receitas correntes é consumido pelas despesas correntes. Acima de 95% significa que o estado gasta quase tudo que arrecada só para se manter, sem sobrar para investir.",
         },
         {
-            "indicador": "Liquidez Relativa (Dívida/RCL)",
+            "indicador": "Liquidez Relativa (Caixa livre/RCL)",
             "nota": r["liquidez_nota"],
             "badge": NOTE_BADGE.get(r["liquidez_nota"], ""),
             "valor": r["liquidez_valor"],
