@@ -35,7 +35,20 @@ main{max-width:1100px;margin:0 auto;padding:20px 28px 60px;}
 .kpi-val{font-size:26px;font-weight:700;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;}
 .kpi-val.vazio{color:var(--cc-apoio);font-weight:400;}
 .kpi-sub{font-size:12px;color:var(--cc-apoio);}
-.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch;}
+.two-col>.card{display:flex;flex-direction:column;}
+.two-col>.card+.card{margin-top:0;}
+.two-col>.card>.fonte{margin-top:auto;padding-top:10px;}
+.regua{margin:22px 0 14px;}
+.regua .rot{font-size:12px;color:var(--cc-apoio);margin-bottom:26px;}
+.regua .barra{position:relative;height:16px;background:var(--cc-esc-1);border-radius:2px;}
+.regua .uso{position:absolute;left:0;top:0;bottom:0;background:var(--cc-principal);border-radius:2px 0 0 2px;}
+.regua .mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--cc-tinta);}
+.regua .mk.max{background:var(--cc-terra-escuro);}
+.regua .mk span{position:absolute;bottom:calc(100% + 2px);transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--cc-apoio);}
+.regua .mk.alt span{bottom:auto;top:calc(100% + 2px);}
+.regua .val{position:absolute;top:calc(100% + 4px);transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--cc-principal);white-space:nowrap;}
+.regua .eixo{display:flex;justify-content:space-between;font-size:11px;color:var(--cc-apoio);margin-top:24px;}
 @media(max-width:900px){.two-col{grid-template-columns:1fr;}}
 .card{padding:0;}
 .card+.card{margin-top:30px;}
@@ -147,6 +160,7 @@ footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-
       <div class="card">
         <div class="card-title">Poder Executivo: despesa com pessoal em % da RCL</div>
         <div class="tabwrap"><table id="pessoal-table"></table></div>
+        <div class="regua" id="pessoal-regua"></div>
         <div class="fonte" id="fonte-pessoal">Fonte: Siconfi/Tesouro</div>
       </div>
       <div class="card">
@@ -321,6 +335,16 @@ function renderPessoal(rows) {
   ].forEach(function(r){
     t.innerHTML += '<tr class="'+r[3]+'"><td style="font-weight:'+(r[4]?700:400)+'">'+r[0]+'</td><td style="font-weight:'+(r[4]?700:400)+'">'+r[1]+'</td><td style="font-size:12px;color:var(--color-text-muted)">'+r[2]+'</td></tr>';
   });
+  // régua: escala de 30% a 50% da RCL, onde ficam o valor atual e os três limites
+  var lo=30, hi=50, X=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));};
+  document.getElementById('pessoal-regua').innerHTML =
+    '<div class="rot">Onde está a despesa com pessoal em relação aos limites da LRF</div>'
+    +'<div class="barra"><div class="uso" style="width:'+X(p.atual_pct)+'%"></div>'
+    +'<div class="mk" style="left:'+X(p.alerta_pct)+'%"><span>alerta '+pct(p.alerta_pct)+'</span></div>'
+    +'<div class="mk alt" style="left:'+X(p.prudencial_pct)+'%"><span>prudencial '+pct(p.prudencial_pct)+'</span></div>'
+    +'<div class="mk max" style="left:'+X(p.maximo_pct)+'%"><span>máximo '+pct(p.maximo_pct)+'</span></div>'
+    +'<div class="val" style="left:'+X(p.atual_pct)+'%">MT '+pct(p.atual_pct)+'</div></div>'
+    +'<div class="eixo"><span>'+lo+'%</span><span>'+hi+'%</span></div>';
 }
 
 function renderCLP(rows) {
