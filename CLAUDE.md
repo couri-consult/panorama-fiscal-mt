@@ -30,13 +30,18 @@ Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0Ol
 
 Se um ID deixar de funcionar, procure pelo nome da pasta com a busca do Drive.
 
-## Estado atual (atualize ao fim de cada sessão de trabalho)
+## Estado atual
 
 **Dez/2026, etapa 02 (survey):**
 - Feita a avaliação da survey do Piauí. Principais achados: a survey do PI não perguntou sobre os dispositivos centrais que entraram na lei (meta de resultado corrente, limites por Poder, âncora CAPAG, cláusula de escape); a revisão de gastos ficou subdimensionada (3 perguntas); havia perguntas factuais e contextos opinativos; faltava o lado da receita.
 - Questionário MT v0: 27 perguntas em 8 temas (13 prioritárias, marcadas com ★) e um anexo com a lista de documentos. Aguarda revisão do consultor.
 - **Pendências [verificar] no v0:** referência e vigência do teto de gastos estadual de 2017; nome do sistema orçamentário (FIPLAN); divisão de funções SEFAZ × SEPLAG; situação de FETHAB e FEEF diante da EC 132/2023; nome dos programas de benefícios fiscais (PRODEIC); instância colegiada de gestão fiscal; secretaria responsável pelos investimentos.
 - **Decisões em aberto:** a LQF é produto formal no termo de referência da FIPE?; enviar a survey antes ou depois da posse (jan/2027)?; testar opções de desenho da lei já na survey?; incluir autoavaliação de maturidade?
+
+## Como manter este arquivo
+
+- **Nunca altere este CLAUDE.md sem perguntar antes ao consultor.**
+- Quando algo relevante mudar (nova etapa, decisão tomada, pendência resolvida, novo arquivo-chave no Drive), **proponha** a atualização: diga em poucas linhas o que mudaria e pergunte se ele quer atualizar. Só edite depois do "sim".
 
 ## Preferências de trabalho do consultor
 
