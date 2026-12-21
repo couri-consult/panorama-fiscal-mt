@@ -1,7 +1,7 @@
 {
   "_meta": {
     "uf": "MT",
-    "updated_at": "2026-12-21T13:14:50",
+    "updated_at": "2026-12-21T13:34:37",
     "rreo_current_period": "2026/5",
     "rreo_closed_period": "2025/6",
     "rgf_period": "2026/2",
@@ -52,6 +52,7 @@
       "kpi.investimento_rcl": "siconfi-rreo+rgf",
       "kpi.capag": "csv-local",
       "pessoal.atual_pct": "siconfi-rgf",
+      "kpi.pessoal_rcl": "siconfi-rgf",
       "pessoal.rcl_bi": "siconfi-rgf",
       "kpi.caixa": "siconfi-rgf-anexo05",
       "caixa": "siconfi-rgf-anexo05",
@@ -73,9 +74,15 @@
       "cor": "amber"
     },
     {
+      "chave": "pessoal_rcl",
+      "valor_bilhoes": "37,5%",
+      "sub": "Limite da LRF: 49% · 12 meses até ago/2026",
+      "cor": "green"
+    },
+    {
       "chave": "capag",
       "valor_bilhoes": "A+",
-      "sub": null,
+      "sub": "Capacidade de pagamento, Tesouro Nacional, 2026",
       "cor": "green"
     },
     {
@@ -83,12 +90,6 @@
       "valor_bilhoes": "R$ 5,5 bi",
       "sub": "Disponibilidade líquida em dez/2025",
       "cor": "green"
-    },
-    {
-      "chave": "beneficios",
-      "valor_bilhoes": null,
-      "sub": "Preencher manual: total anual de renúncia tributária (SEFAZ-MT)",
-      "cor": "amber"
     }
   ],
   "investimentos": [

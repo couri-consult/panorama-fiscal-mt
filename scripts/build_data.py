@@ -307,7 +307,8 @@ def build():
         sources["kpi.investimento_rcl"] = "siconfi-rreo+rgf"
 
     if capag_nota:
-        update_kpi(kpis, "capag", valor_bilhoes=capag_nota)
+        update_kpi(kpis, "capag", valor_bilhoes=capag_nota,
+                   sub=f"Capacidade de pagamento, Tesouro Nacional, {capag_year}")
         sources["kpi.capag"] = "csv-local"
 
     # NOTE: 'caixa' KPI value depends on the right TOTAL row (vinculados + não vinculados)
@@ -320,6 +321,19 @@ def build():
         sources["pessoal.atual_pct"] = "siconfi-rgf"
     if rcl:
         update_pessoal(pessoal, "rcl_bi", round(rcl / 1e9, 2))
+
+    # KPI pessoal/RCL (LRF): RGF Anexo 01 do último quadrimestre publicado
+    dtp_pct = rgf_dtp_vals.get("pct_pessoal_rcl_ajustada")
+    if dtp_pct is not None:
+        lim = {r.get("chave"): r.get("valor") for r in pessoal}
+        alerta, maximo = lim.get("alerta_pct") or 44.1, lim.get("maximo_pct") or 49
+        meses = ["abr", "ago", "dez"][DEFAULT_RGF_QUAD - 1]
+        update_kpi(kpis, "pessoal_rcl",
+                   valor_bilhoes=f"{dtp_pct:.1f}%".replace(".", ","),
+                   sub=f"Limite da LRF: {maximo:g}% · 12 meses até {meses}/{DEFAULT_RGF_YEAR}".replace(".", ","),
+                   cor="green" if dtp_pct < alerta else "red")
+        sources["kpi.pessoal_rcl"] = "siconfi-rgf"
+
         sources["pessoal.rcl_bi"] = "siconfi-rgf"
 
     # KPI beneficios: total vem do manual (Beneficiômetro é Qlik sem API).

@@ -115,7 +115,7 @@ footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-
   <section class="section" id="visao-geral">
     <h2 class="section-title">Visão geral</h2>
     <div class="kpi-grid" id="kpi-grid"></div>
-    <p class="nota" style="margin-top:10px">Fontes: Siconfi/STN · Tesouro Nacional · CLP · SEFAZ-MT. <span id="ref-periodos"></span></p>
+    <p class="nota" style="margin-top:10px">Fontes: Siconfi/STN · Tesouro Nacional · CLP. <span id="ref-periodos"></span></p>
   </section>
 
   <section class="section" id="indicadores">
@@ -214,6 +214,7 @@ function renderKpis(rows) {
   var labelMap = {
     orcamento_df:'Orçamento de Mato Grosso',
     investimento_rcl:'Investimento / RCL', capag:'Nota CAPAG',
+    pessoal_rcl:'Despesa com pessoal / RCL',
     caixa:'Caixa Líquido', beneficios:'Benefícios Tributários'
   };
   var g = document.getElementById('kpi-grid');
