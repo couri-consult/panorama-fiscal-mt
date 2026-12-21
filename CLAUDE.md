@@ -30,6 +30,8 @@ Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0Ol
 
 Se um ID deixar de funcionar, procure pelo nome da pasta com a busca do Drive.
 
+A raiz da pasta do Drive tem um `CLAUDE.md` espelho (ID `1eJCZ_tCGWEij1c5iY0JJTLU0i4-Dveva`), para sessões abertas no PC do consultor nessa pasta. Ele só aponta para este repositório: não há cópia local do repositório, e os dados são lidos direto do GitHub. O briefing completo fica apenas aqui. Se a estrutura do projeto mudar, proponha também a atualização do espelho.
+
 ## Estado atual
 
 **Dez/2026, etapa 02 (survey):**
