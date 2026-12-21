@@ -1,0 +1,55 @@
+# CLAUDE.md – Projeto FIPE / Mato Grosso
+
+Este repositório (painel **Panorama Fiscal de Mato Grosso**) é **uma peça de um projeto de consultoria maior**. Os documentos do projeto **não ficam aqui**: estão no Google Drive pessoal do consultor, acessível pelo conector do Google Drive. Leia esta seção antes de qualquer tarefa ligada à consultoria.
+
+## O projeto
+
+- **Cliente/contexto:** projeto da FIPE de apoio ao Estado de Mato Grosso na construção de uma **metodologia de revisão de gastos** (spending review).
+- **Etapa do consultor:** etapa preliminar, para elaborar uma **Lei de Qualidade Fiscal (LQF)** para MT, que servirá de base legal para a revisão de gastos.
+- **Referência:** projeto semelhante feito para o **Piauí em 2025** (consultoria BID), que resultou numa minuta de LQF. A orientação é **inspirar-se no Piauí sem mimetismo**: MT tem situação fiscal muito diferente (CAPAG A+, pessoal em cerca de 37,5% da RCL, investimento alto, receita sensível a commodities, reforma tributária, novo mandato em jan/2027).
+- **Método:** (1) survey/questionário com SEFAZ, SEPLAG e outros órgãos → (2) entrevistas → (3) panorama fiscal → (4) apresentações → (5) minutas de atos normativos.
+
+## Onde estão os arquivos (Google Drive)
+
+Pasta do projeto: `Meu Drive/trabalho/projetos/fipe-mato-grosso` (no Windows do consultor: `G:\Meu Drive\trabalho\projetos\fipe-mato-grosso`).
+
+| Pasta / arquivo | ID no Drive |
+|---|---|
+| `fipe-mato-grosso/` (raiz do projeto) | `1BKCU3po2G9uWuYLzzVlZXpZtXQzA1IJR` |
+| `00-administrativo/` | `1ziwpiRRpSEZqqYf5v35YqyyG4yjhZVed` |
+| `01-plano-de-trabalho/` | `1pvs9gxfr-AmcQ70pVoLQbu24AQh8mDTi` |
+| `02-survey/` | `1OpAuKphp3w09gVLS8IMv3MspQM9TigfW` |
+| `03-panorama-fiscal/` | `1DBD4NhF74BsBnP2WRwcJbcpWzH0n3JdM` |
+| `04-apresentacoes/` | `1ctLP2-sTgjzFHApeBZHVLEQCS8P8NKEi` |
+| `05-minutas-atos-normativos/` | `1uOkyBKNEBxjdNbbLiyRZbhjM3sA1Ia7N` |
+| `02-survey/Questionario.docx`: questionário original do **Piauí** | `1GaZvF5TD1Wqiu7ir4LMzULUiXgDmZ01s` |
+| `02-survey/Nota_avaliacao_survey_PI_para_MT.docx`: avaliação crítica da survey do PI | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E` |
+| `02-survey/Questionario_MT_v0.docx`: questionário MT, versão preliminar | `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz` |
+
+Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0OlK7uVNr3AU8U4A_gR`). A minuta da LQF do Piauí mais recente é `Minuta_v25ABR25.docx` (ID `14UYQjRJDO4sFri65FpLHK1grjsdCJAFF`).
+
+Se um ID deixar de funcionar, procure pelo nome da pasta com a busca do Drive.
+
+## Estado atual (atualize ao fim de cada sessão de trabalho)
+
+**Dez/2026, etapa 02 (survey):**
+- Feita a avaliação da survey do Piauí. Principais achados: a survey do PI não perguntou sobre os dispositivos centrais que entraram na lei (meta de resultado corrente, limites por Poder, âncora CAPAG, cláusula de escape); a revisão de gastos ficou subdimensionada (3 perguntas); havia perguntas factuais e contextos opinativos; faltava o lado da receita.
+- Questionário MT v0: 27 perguntas em 8 temas (13 prioritárias, marcadas com ★) e um anexo com a lista de documentos. Aguarda revisão do consultor.
+- **Pendências [verificar] no v0:** referência e vigência do teto de gastos estadual de 2017; nome do sistema orçamentário (FIPLAN); divisão de funções SEFAZ × SEPLAG; situação de FETHAB e FEEF diante da EC 132/2023; nome dos programas de benefícios fiscais (PRODEIC); instância colegiada de gestão fiscal; secretaria responsável pelos investimentos.
+- **Decisões em aberto:** a LQF é produto formal no termo de referência da FIPE?; enviar a survey antes ou depois da posse (jan/2027)?; testar opções de desenho da lei já na survey?; incluir autoavaliação de maturidade?
+
+## Preferências de trabalho do consultor
+
+- Fazer perguntas de esclarecimento antes de entrar em detalhes.
+- Ser didático em conceitos de programação e TI.
+- Ter liberdade para questionar e discordar. Uma pergunta do consultor nem sempre é uma sugestão.
+- Documentos para o Estado saem em Word (.docx), salvos na subpasta correspondente do Drive. Este repositório guarda dados e código, não os documentos.
+- Português do Brasil, registro técnico de finanças públicas.
+
+## Este repositório (painel)
+
+- `index.html` + `styles/`: painel estático publicado no GitHub Pages.
+- `data.json`: dados consumidos pelo painel, gerados por `scripts/build_data.py`. Esse script combina APIs (SICONFI RREO/RGF, CAPAG, IBGE, Radar Fiscal) com valores manuais de `manual/panorama_manual.xlsx`.
+- `capag/`: CSVs da CAPAG dos estados (2018–2026).
+- `update.bat`: rotina do consultor no Windows (build → commit → push).
+- Os dados deste repositório podem alimentar o projeto, por exemplo para converter perguntas da survey em afirmações com números ("nossa leitura é X") e para o panorama fiscal (etapa 03).
