@@ -55,12 +55,18 @@ OUTPUT = os.path.join(ROOT, "data.json")
 #   - RREO_CLOSED  (2025/6): closing of 2025, used for investimento liquidado + receita
 #     de impostos realizada (so we compare full-year fiscal values, not partial 2026).
 RREO_CURRENT_YEAR = 2026
-RREO_CURRENT_BIM = 1
+RREO_CURRENT_BIM = 5
 RREO_CLOSED_YEAR = 2025
 RREO_CLOSED_BIM = 6
-DEFAULT_RGF_YEAR = 2025
-DEFAULT_RGF_QUAD = 3
-DEFAULT_POP_YEAR = 2024
+# RGF: dois recortes.
+#   - DEFAULT_RGF (2026/2): último publicado, usado para despesa com pessoal e RCL atual.
+#   - RGF_CLOSED (2025/3): fechamento do ano, usado para o caixa (Anexo 05 só sai no
+#     último quadrimestre) e para a RCL do investimento (mesmo ano do RREO fechado).
+DEFAULT_RGF_YEAR = 2026
+DEFAULT_RGF_QUAD = 2
+RGF_CLOSED_YEAR = 2025
+RGF_CLOSED_QUAD = 3
+DEFAULT_POP_YEAR = 2025
 # IBGE UF code para Mato Grosso (51 cod_ibge é p/ SICONFI; pop IBGE também usa 51)
 MT_IBGE_UF = 51
 
@@ -163,7 +169,8 @@ def build():
         # as explicações longas). Faz merge por `indicador`.
         manual_capag = sheets.get("capag", [])
         manual_by_indicador = {str(r.get("indicador") or "").strip(): r for r in manual_capag}
-        csv_capag = transforms.build_capag_current(capag_history, RREO_CLOSED_YEAR)
+        capag_year = max(capag_history)
+        csv_capag = transforms.build_capag_current(capag_history, capag_year)
         for row in csv_capag:
             m = manual_by_indicador.get(row.get("indicador", ""))
             if m:
@@ -176,7 +183,8 @@ def build():
         sources["capag"] = "csv-local+manual(obs)"
         sources["capag_historico"] = "csv-local"
         print(f"  override CAPAG (years {sorted(capag_history.keys())})")
-    capag_nota = capag_history.get(RREO_CLOSED_YEAR, {}).get("consolidado") if capag_history else None
+    capag_year = max(capag_history) if capag_history else None
+    capag_nota = capag_history.get(capag_year, {}).get("consolidado") if capag_history else None
 
     # ---- 3. IBGE população de MT ----
     print(f"\n[3/4] Loading IBGE população MT {DEFAULT_POP_YEAR}...")
@@ -208,9 +216,14 @@ def build():
         lambda: siconfi.fetch_rgf(DEFAULT_RGF_YEAR, DEFAULT_RGF_QUAD, "RGF-Anexo 01"),
         [],
     )
+    rgf_dtp_closed, ok_rgf_dtp_closed = safely(
+        "RGF fechamento Anexo 01",
+        lambda: siconfi.fetch_rgf(RGF_CLOSED_YEAR, RGF_CLOSED_QUAD, "RGF-Anexo 01"),
+        [],
+    )
     rgf_caixa, ok_rgf_caixa = safely(
         "RGF Anexo 05",
-        lambda: siconfi.fetch_rgf(DEFAULT_RGF_YEAR, DEFAULT_RGF_QUAD, "RGF-Anexo 05"),
+        lambda: siconfi.fetch_rgf(RGF_CLOSED_YEAR, RGF_CLOSED_QUAD, "RGF-Anexo 05"),
         [],
     )
 
@@ -218,11 +231,13 @@ def build():
     rreo_current_vals = siconfi.extract_rreo_balanco(rreo_current) if ok_rreo_current else {}
     rreo_vals = siconfi.extract_rreo_balanco(rreo_balanco) if ok_rreo else {}
     rgf_dtp_vals = siconfi.extract_rgf_dtp(rgf_dtp) if ok_rgf_dtp else {}
+    rgf_dtp_closed_vals = siconfi.extract_rgf_dtp(rgf_dtp_closed) if ok_rgf_dtp_closed else {}
     rgf_caixa_vals = siconfi.extract_rgf_caixa(rgf_caixa) if ok_rgf_caixa else {}
 
     print("\nValores extraídos do SICONFI:")
     for label, vals in [("RREO atual", rreo_current_vals), ("RREO fechamento", rreo_vals),
-                         ("RGF DTP", rgf_dtp_vals), ("RGF Caixa", rgf_caixa_vals)]:
+                         ("RGF DTP", rgf_dtp_vals), ("RGF DTP fechamento", rgf_dtp_closed_vals),
+                         ("RGF Caixa", rgf_caixa_vals)]:
         for k, v in vals.items():
             if v is not None:
                 unit = "" if k.startswith("pct") else " R$" if isinstance(v, (int, float)) and abs(v) > 1e6 else ""
@@ -239,16 +254,17 @@ def build():
         sources["kpi.orcamento_df"] = "siconfi-rreo-atual"
 
     rcl = rgf_dtp_vals.get("rcl")
-    # Investimento e receita de impostos vêm do fechamento (2025/6º bim)
+    rcl_closed = rgf_dtp_closed_vals.get("rcl")
+    # Investimento e receita de impostos vêm do fechamento (2025/6º bim), RCL do mesmo ano
     inv = rreo_vals.get("investimento_liquidado")
-    if rcl and inv:
-        pct = (inv / rcl) * 100
+    if rcl_closed and inv:
+        pct = (inv / rcl_closed) * 100
         # Sub: posição do MT no ranking nacional (vem do manual sheet "investimentos")
         invest_rows = sheets.get("investimentos", [])
         mt_row = next((r for r in invest_rows if str(r.get("estado", "")).strip() == UF), None)
         sub_invest = ""
         if mt_row and mt_row.get("ranking"):
-            sub_invest = f"{int(mt_row['ranking'])}º lugar no Brasil"
+            sub_invest = f"{int(mt_row['ranking'])}º lugar no Brasil em {RREO_CLOSED_YEAR}"
         update_kpi(kpis, "investimento_rcl",
                    valor_bilhoes=f"{pct:.1f}%".replace(".", ","),
                    sub=sub_invest)
@@ -320,15 +336,15 @@ def build():
         cor = "red" if caixa_total < 1e9 else "amber" if caixa_total < 3e9 else "green"
         update_kpi(kpis, "caixa",
                    valor_bilhoes=label,
-                   sub=f"Disponibilidade líquida — dez/{DEFAULT_RGF_YEAR}",
+                   sub=f"Disponibilidade líquida em dez/{RGF_CLOSED_YEAR}",
                    cor=cor)
         sources["kpi.caixa"] = "siconfi-rgf-anexo05"
 
     # Tabela histórica de caixa — busca RGF Anexo 05 para cada ano de 2021 até DEFAULT_RGF_YEAR
-    print(f"\nFetching caixa history {2021}..{DEFAULT_RGF_YEAR}")
+    print(f"\nFetching caixa history {2021}..{RGF_CLOSED_YEAR}")
     caixa_history = safely(
         "caixa history",
-        lambda: siconfi.fetch_caixa_history(range(2021, DEFAULT_RGF_YEAR + 1)),
+        lambda: siconfi.fetch_caixa_history(range(2021, RGF_CLOSED_YEAR + 1)),
         [],
     )
     if isinstance(caixa_history, tuple):
@@ -341,11 +357,8 @@ def build():
     # Posição geral do MT no ranking de competitividade CLP (texto livre vindo
     # do manual.xlsx, aba 'clp_meta' linha 'pos_geral'; cai p/ padrão se ausente).
     clp_meta_rows = sheets.get("clp_meta", [])
-    clp_pos_geral = ""
-    for r in clp_meta_rows:
-        if str(r.get("chave", "")).strip() == "pos_geral":
-            clp_pos_geral = str(r.get("valor", "")).strip()
-            break
+    clp_meta = {str(r.get("chave", "")).strip(): str(r.get("valor", "") or "").strip() for r in clp_meta_rows}
+    clp_pos_geral = clp_meta.get("pos_geral", "")
 
     # ---- Compose final data.json ----
     data = {
@@ -355,6 +368,9 @@ def build():
             "rreo_current_period": f"{RREO_CURRENT_YEAR}/{RREO_CURRENT_BIM}",
             "rreo_closed_period": f"{RREO_CLOSED_YEAR}/{RREO_CLOSED_BIM}",
             "rgf_period": f"{DEFAULT_RGF_YEAR}/{DEFAULT_RGF_QUAD}",
+            "rgf_closed_period": f"{RGF_CLOSED_YEAR}/{RGF_CLOSED_QUAD}",
+            "capag_year": capag_year,
+            "clp_ano": clp_meta.get("ano_ranking", ""),
             "populacao_year": DEFAULT_POP_YEAR,
             "populacao_mt": populacao_mt,
             "capag_nota_consolidada": capag_nota,
@@ -363,6 +379,7 @@ def build():
                 "rreo_current": rreo_current_vals,
                 "rreo_closed": rreo_vals,
                 "rgf_dtp": rgf_dtp_vals,
+                "rgf_dtp_closed": rgf_dtp_closed_vals,
                 "rgf_caixa": rgf_caixa_vals,
             },
             "sources": sources,

@@ -88,7 +88,7 @@ footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-
   <section class="section" id="investimento">
     <h2 class="section-title">Investimento público</h2>
     <div class="card">
-      <div class="card-title">Investimento liquidado em % da RCL, por estado. Mato Grosso: <span id="inv-pos" class="dest"></span></div>
+      <div class="card-title">Investimento liquidado em % da RCL, por estado, em <span id="inv-ano"></span>. Mato Grosso: <span id="inv-pos" class="dest"></span></div>
       <div id="inv-chart-wrap" style="position:relative;"><canvas id="chartInv" role="img" aria-label="Ranking de investimento/RCL por estado"></canvas></div>
       <div class="leg"><span><i style="background:var(--cc-principal)"></i>Mato Grosso</span><span><i style="background:var(--cc-acento-escuro)"></i>Média Brasil</span><span><i style="background:var(--cc-esc-2)"></i>Demais estados</span></div>
       <div class="fonte" id="fonte-investimentos">Fonte: Siconfi/Tesouro</div>
@@ -98,7 +98,7 @@ footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-
   <section class="section" id="capag">
     <h2 class="section-title">CAPAG e disponibilidade de caixa</h2>
     <div class="card">
-      <div class="card-title">CAPAG: nota consolidada <span class="dest" style="font-size:18px" id="capag-nota"></span></div>
+      <div class="card-title">CAPAG <span id="capag-ano"></span>: nota consolidada <span class="dest" style="font-size:18px" id="capag-nota"></span></div>
       <div class="tabwrap"><table id="capag-table"></table></div>
       <div class="card-title" style="margin-top:20px">Histórico</div>
       <div class="tabwrap"><table id="capag-hist"></table></div>
@@ -159,9 +159,10 @@ function citeRgf(period){
 function setSources(meta){
   var srcRreoClosed = citeRreo(meta && meta.rreo_closed_period);
   var srcRgf = citeRgf(meta && meta.rgf_period);
+  var srcRgfClosed = citeRgf(meta && (meta.rgf_closed_period || meta.rgf_period));
   function set(id, txt){ var el=document.getElementById(id); if(el) el.textContent='Fonte: '+txt; }
-  set('fonte-investimentos', srcRreoClosed + ', Anexo 01 (Balanço Orçamentário) — linha INVESTIMENTOS, coluna DESPESAS LIQUIDADAS ATÉ O BIMESTRE. RCL via ' + srcRgf + ', Anexo 01.');
-  set('fonte-caixa', srcRgf + ', Anexo 05 (Demonstrativo da Disponibilidade de Caixa) — linha TOTAL (IV) e TOTAL DOS RECURSOS NÃO VINCULADOS (I), coluna APÓS RPNP. Histórico: 3º quad de cada exercício.');
+  set('fonte-investimentos', srcRreoClosed + ', Anexo 01 (Balanço Orçamentário) — linha INVESTIMENTOS, coluna DESPESAS LIQUIDADAS ATÉ O BIMESTRE. RCL via ' + srcRgfClosed + ', Anexo 01. Demais estados: mesma conta, compilada na planilha manual.');
+  set('fonte-caixa', srcRgfClosed + ', Anexo 05 (Demonstrativo da Disponibilidade de Caixa) — linha TOTAL (IV) e TOTAL DOS RECURSOS NÃO VINCULADOS (I), coluna APÓS RPNP. Histórico: 3º quad de cada exercício.');
   set('fonte-pessoal', srcRgf + ', Anexo 01 (Demonstrativo da Despesa com Pessoal) — DTP (VI), % sobre a RCL Ajustada.');
 }
 
@@ -326,8 +327,11 @@ async function init() {
       var hoje = new Date();
       ref = 'Atualização: ' + hoje.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
     }
-    var per = 'Dados até: ' + citeRreo(meta.rreo_current_period) + ' · ' + citeRgf(meta.rgf_period) + '.';
+    var per = 'Dados mais recentes: ' + citeRreo(meta.rreo_current_period) + ' · ' + citeRgf(meta.rgf_period) + (meta.capag_year ? ' · CAPAG ' + meta.capag_year : '') + '.';
+    var ia = String(meta.rreo_closed_period||'').split('/')[0];
+    if (ia) document.getElementById('inv-ano').textContent = ia;
     document.getElementById('ref-periodos').textContent = per;
+    if (meta.capag_year) document.getElementById('capag-ano').textContent = meta.capag_year;
     if (meta.clp_ano) document.getElementById('clp-ano').textContent = meta.clp_ano;
     ['hdr-ref','foot-ref2'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.textContent=ref;
