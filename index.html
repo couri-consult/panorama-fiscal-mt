@@ -58,6 +58,25 @@ tr.hl-ok td{background:var(--cc-creme);}tr.hl-alerta td{background:#FDFAF8;}tr.h
 .leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px;}
 footer{max-width:1100px;margin:0 auto;padding:16px 28px 40px;font-size:12px;color:var(--cc-apoio);border-top:1px solid var(--cc-grade);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
 footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-size:14px;}
+.ind td,.ind th{text-align:right;white-space:nowrap;}
+.ind th:first-child,.ind td:first-child{text-align:left;white-space:normal;min-width:240px;}
+.ind tr.grupo td{padding:16px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cc-principal);border-bottom:1px solid var(--cc-salmao-claro);text-align:left;}
+.ind td.p,.ind th.p{background:#F6FAF8;font-style:italic;}
+.ind th.p{color:var(--cc-principal);}
+.ind .neg{color:var(--cc-terra-escuro);}
+.ind .nd{color:var(--cc-apoio);font-style:normal;}
+.ind td.sp{padding:2px 6px;}
+.ind td.est,.ind th.est{text-align:left;white-space:normal;min-width:150px;font-size:12.5px;color:var(--cc-apoio);}
+.ind td.est b{color:var(--cc-tinta);}
+.lim{display:grid;gap:10px;max-width:900px;}
+.lim .row{display:grid;grid-template-columns:minmax(150px,26%) 1fr auto;gap:12px;align-items:center;font-size:13.5px;}
+.lim .trilho{position:relative;height:14px;background:var(--cc-esc-1);border-radius:2px;overflow:hidden;}
+.lim .uso{position:absolute;left:0;top:0;bottom:0;background:var(--cc-principal);}
+.lim .uso.alto{background:var(--cc-acento-escuro);}
+.lim .n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cc-apoio);font-size:12.5px;}
+.lim .n b{color:var(--cc-tinta);}
+@media(max-width:600px){.ind th:first-child,.ind td:first-child{min-width:150px;max-width:170px;position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 0 var(--cc-grade);}.ind tr.grupo td{position:sticky;left:0;}}
+@media(max-width:560px){.lim .row{grid-template-columns:1fr auto}.lim .trilho{grid-column:1/-1;grid-row:2}}
 .fonte{font-size:10.5px;color:var(--cc-apoio);margin-top:8px;}
 .fonte a{color:var(--cc-principal);}
 </style>
@@ -71,6 +90,7 @@ footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-
 </header>
 <nav>
   <a href="#visao-geral" class="active">Visão geral</a>
+  <a href="#indicadores">Indicadores fiscais</a>
   <a href="#investimento">Investimento</a>
   <a href="#capag">CAPAG e caixa</a>
   <a href="#pessoal">Pessoal / LRF</a>
@@ -83,6 +103,15 @@ footer .wm{color:var(--cc-principal);font-weight:800;letter-spacing:-.02em;font-
     <h2 class="section-title">Visão geral</h2>
     <div class="kpi-grid" id="kpi-grid"></div>
     <p class="nota" style="margin-top:10px">Fontes: Siconfi/STN · Tesouro Nacional · CLP · SEFAZ-MT. <span id="ref-periodos"></span></p>
+  </section>
+
+  <section class="section" id="indicadores">
+    <h2 class="section-title">Indicadores fiscais do RREO e do RGF</h2>
+    <p class="nota" style="margin-bottom:12px">Anos fechados (RREO do 6º bimestre e RGF do 3º quadrimestre) e, na última coluna, os 12 meses até o último relatório publicado: fluxos do RREO somam o acumulado do ano com o fim do ano anterior; estoques do RGF são os do último quadrimestre. Passe o mouse no nome do indicador para ver a conta. <span id="ind-est-nota"></span></p>
+    <div class="tabwrap"><table class="ind" id="ind-table"></table></div>
+    <div class="card-title" style="margin-top:26px">Uso dos limites legais, <span id="lim-per"></span> <span style="font-weight:400;color:var(--cc-apoio)">(100% = no teto)</span></div>
+    <div class="lim" id="lim"></div>
+    <div class="fonte" id="fonte-ind">Fonte: SICONFI/Tesouro Nacional.</div>
   </section>
 
   <section class="section" id="investimento">
@@ -310,6 +339,70 @@ function renderCLP(rows) {
   });
 }
 
+function fmtInd(v, un, sentido){
+  if (v===null || v===undefined) return '<span class="nd">n.d.</span>';
+  var neg = v < 0, a = Math.abs(v), t;
+  if (un==='pct') t = a.toFixed(1).replace('.',',')+'%';
+  else if (un==='bi') t = 'R$ '+a.toFixed(2).replace('.',',')+' bi';
+  else if (un==='rs') t = 'R$ '+Math.round(a).toLocaleString('pt-BR');
+  else t = String(a);
+  if (!neg) return t;
+  return sentido==='maior' ? '<span class="neg">−'+t+'</span>' : '−'+t;
+}
+function sparkline(vals){
+  var pts = vals.map(function(v,i){return [i,v];}).filter(function(p){return p[1]!==null&&p[1]!==undefined;});
+  if (pts.length < 2) return '';
+  var W=84,H=24,P=3, ys=pts.map(function(p){return p[1];}), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys);
+  if (hi===lo){hi+=1;lo-=1;}
+  var n=vals.length-1, X=function(i){return P+i*(W-2*P)/n;}, Y=function(v){return H-P-(v-lo)/(hi-lo)*(H-2*P);};
+  var d=pts.map(function(p,k){return (k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);}).join(' ');
+  var z = (lo<0&&hi>0) ? '<line x1="0" x2="'+W+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="#E5E5E5"/>' : '';
+  var u=pts[pts.length-1];
+  return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+z+'<path d="'+d+'" fill="none" stroke="'+cssVar('--cc-principal')+'" stroke-width="1.6"/><circle cx="'+X(u[0])+'" cy="'+Y(u[1])+'" r="2.4" fill="'+cssVar('--cc-acento-escuro')+'"/></svg>';
+}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function renderIndicadores(b){
+  var sec = document.getElementById('indicadores');
+  if (!b || !b.linhas) { sec.style.display='none'; return; }
+  var per = b.periodos, ult = per.length-1;
+  var temEst = !!b.radar_ano;
+  var h = '<tr><th>Indicador</th>' + per.map(function(p){return '<th class="'+(p.parcial?'p':'')+'">'+esc(p.rotulo)+'</th>';}).join('')
+        + '<th>Tendência</th>' + (temEst ? '<th class="est">Entre os estados, '+b.radar_ano+'</th>' : '') + '</tr>';
+  var grupo = null;
+  b.linhas.forEach(function(l){
+    if (l.grupo !== grupo){ grupo = l.grupo; h += '<tr class="grupo"><td colspan="'+(per.length+2+(temEst?1:0))+'">'+esc(grupo)+'</td></tr>'; }
+    var tip = esc(l.nota)+'<br><br>Fonte: '+esc(l.fonte)+'.'+(l.limite?' Limite legal: '+String(l.limite).replace('.',',')+'%.':'');
+    h += '<tr><td><span class="has-tip">'+esc(l.nome)+'<span class="tip">'+tip+'</span></span></td>'
+       + l.valores.map(function(v,i){return '<td class="'+(per[i].parcial?'p':'')+'">'+fmtInd(v,l.unidade,l.sentido)+'</td>';}).join('')
+       + '<td class="sp">'+sparkline(l.valores)+'</td>';
+    if (temEst){
+      var e = l.estados, txt = '';
+      if (e && e.posicao){
+        txt = '<b>'+e.posicao+'º</b> de '+e.n+(e.empate?', empatado com '+e.empate:'')+'<br>mediana '+fmtInd(e.mediana,l.unidade).replace(/<[^>]+>/g,'');
+      } else if (e) { txt = 'MT sem dado<br>mediana '+fmtInd(e.mediana,l.unidade).replace(/<[^>]+>/g,''); }
+      else txt = '—';
+      h += '<td class="est">'+txt+'</td>';
+    }
+    h += '</tr>';
+  });
+  document.getElementById('ind-table').innerHTML = h;
+  if (temEst) document.getElementById('ind-est-nota').textContent =
+    'Posição entre os 27 entes (1º = melhor situação) e mediana vêm do Radar Fiscal dos Estados, '+b.radar_ano+', com as mesmas contas.';
+
+  // régua de uso dos limites no último período
+  var lims = b.linhas.filter(function(l){return l.limite;});
+  document.getElementById('lim-per').textContent = per[ult].parcial ? per[ult].rotulo : per[ult].rotulo;
+  document.getElementById('lim').innerHTML = lims.map(function(l){
+    var v = l.valores[ult], uso = (v===null||v===undefined) ? null : Math.max(0, v/l.limite*100);
+    var largura = uso===null ? 0 : Math.min(100, uso);
+    var val = uso===null ? '<span class="nd">não informado</span>' : '<b>'+fmtInd(v,'pct').replace(/<[^>]+>/g,'')+'</b> de '+String(l.limite).replace('.',',')+'% · '+uso.toFixed(0)+'% do limite';
+    return '<div class="row"><span>'+esc(l.nome.replace(/ \/ RCL.*$/,''))+'</span><div class="trilho"><div class="uso'+(uso>=90?' alto':'')+'" style="width:'+largura+'%"></div></div><span class="n">'+val+'</span></div>';
+  }).join('');
+  document.getElementById('fonte-ind').textContent = 'Fonte: SICONFI/Tesouro Nacional, RREO (Anexos 01, 03, 06 e 13) e RGF do Poder Executivo (Anexos 01 a 04). Último período: '
+    + citeRreo(per[ult].rreo) + ' e ' + citeRgf(per[ult].rgf) + '. DCL negativa conta como 0% de uso do limite.';
+}
+
 // ── INIT ─────────────────────────────────────────────────────────
 async function init() {
   try {
@@ -341,6 +434,7 @@ async function init() {
     window.__clpPosGeral = (meta.clp_pos_geral || '');
     setSources(meta);
     renderKpis(d.kpis || []);
+    renderIndicadores(d.indicadores);
     renderInvestimento(d.investimentos || []);
     renderCapag(d.capag || [], meta.capag_nota_consolidada || '');
     renderCapagHist(d.capag_historico || []);

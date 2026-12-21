@@ -39,7 +39,7 @@ def _load_dotenv(path):
 
 _load_dotenv(os.path.join(ROOT, ".env"))
 
-from loaders import siconfi, ibge, capag, manual  # noqa: E402
+from loaders import siconfi, ibge, capag, manual, indicadores, radar  # noqa: E402
 # Note: transparencia loader não é usado em MT (FCDF é exclusivo do DF).
 import transforms  # noqa: E402
 
@@ -67,6 +67,42 @@ DEFAULT_RGF_QUAD = 2
 RGF_CLOSED_YEAR = 2025
 RGF_CLOSED_QUAD = 3
 DEFAULT_POP_YEAR = 2025
+# Série de indicadores fiscais (RREO + RGF): anos fechados + 12 meses do ano corrente
+SERIE_ANOS = [2021, 2022, 2023, 2024, 2025]
+RADAR_ANO = 2025
+
+# Definição dos indicadores exibidos (ordem, nome, unidade, sentido, limite legal, fonte).
+# sentido: "menor" = menor é melhor; "maior" = maior é melhor (usado na posição entre estados).
+INDICADORES = [
+    ("Resultado e rigidez", "despcorr_reccorr", "Despesa corrente / receita corrente", "pct", "menor", None,
+     "RREO Anexo 01", "Despesas correntes liquidadas sobre receitas correntes realizadas. Perto de 100%, quase toda a receita corrente vai para o custeio e sobra pouco para investir."),
+    ("Resultado e rigidez", "resultado_primario", "Resultado primário (R$ bilhões)", "bi", "maior", None,
+     "RREO Anexo 06", "Receitas primárias menos despesas primárias, acima da linha, com RPPS. Positivo = superávit."),
+    ("Resultado e rigidez", "resprim_rcl", "Resultado primário / RCL", "pct", "maior", None,
+     "RREO Anexos 06 e 03", "Resultado primário em % da receita corrente líquida."),
+    ("Resultado e rigidez", "servdivida_rcl", "Serviço da dívida / RCL", "pct", "menor", None,
+     "RREO Anexos 01 e 03", "Juros e encargos mais amortização da dívida (empenhados) em % da RCL."),
+    ("Pessoal", "pessoal_rcl", "Despesa com pessoal / RCL (LRF)", "pct", "menor", 49.0,
+     "RGF Anexo 01", "Despesa total com pessoal do Poder Executivo em % da RCL ajustada, últimos 12 meses. Limites da LRF: alerta 44,1%, prudencial 46,55%, máximo 49%."),
+    ("Investimento", "invest_rcl", "Investimento / RCL", "pct", "maior", None,
+     "RREO Anexos 01 e 03", "Investimentos liquidados (GND 4) em % da RCL."),
+    ("Investimento", "investampl_rcl", "Investimento ampliado / RCL", "pct", "maior", None,
+     "RREO Anexos 01 e 03", "Investimentos mais inversões financeiras liquidados (GND 4 + 5) em % da RCL."),
+    ("Receita", "transf_reccorr", "Transferências correntes / receita corrente", "pct", "menor", None,
+     "RREO Anexo 01", "Quanto da receita corrente vem de transferências (União e outros). Quanto menor, maior a autonomia."),
+    ("Receita", "rectrib_pc", "Receita tributária per capita (R$)", "rs", "maior", None,
+     "RREO Anexo 01 + população", "Receita tributária realizada dividida pela população informada no RREO."),
+    ("Endividamento e limites", "dcl_rcl", "Dívida consolidada líquida / RCL", "pct", "menor", 200.0,
+     "RGF Anexo 02", "Dívida consolidada menos caixa e haveres, em % da RCL ajustada. Negativo: o estado tem mais caixa e haveres que dívida. Limite do Senado: 200%."),
+    ("Endividamento e limites", "dc_rcl", "Dívida consolidada bruta / RCL", "pct", "menor", None,
+     "RGF Anexo 02", "Dívida consolidada total em % da RCL ajustada."),
+    ("Endividamento e limites", "garantias_rcl", "Garantias concedidas / RCL", "pct", "menor", 22.0,
+     "RGF Anexo 03", "Garantias dadas pelo estado em % da RCL ajustada. Limite do Senado: 22%."),
+    ("Endividamento e limites", "opcredito_rcl", "Operações de crédito / RCL", "pct", "menor", 16.0,
+     "RGF Anexo 04", "Operações de crédito contratadas no exercício em % da RCL ajustada. Limite do Senado: 16%."),
+    ("Endividamento e limites", "ppp_rcl", "Despesas de PPP / RCL", "pct", "menor", 5.0,
+     "RREO Anexo 13", "Despesas com parcerias público-privadas em % da RCL. Limite da Lei 11.079/2004: 5%. MT não envia o Anexo 13 ao SICONFI desde 2023."),
+]
 # IBGE UF code para Mato Grosso (51 cod_ibge é p/ SICONFI; pop IBGE também usa 51)
 MT_IBGE_UF = 51
 
@@ -360,6 +396,41 @@ def build():
     clp_meta = {str(r.get("chave", "")).strip(): str(r.get("valor", "") or "").strip() for r in clp_meta_rows}
     clp_pos_geral = clp_meta.get("pos_geral", "")
 
+    # ---- Indicadores fiscais (série RREO + RGF) e comparação com os estados ----
+    print(f"\nIndicadores fiscais: {SERIE_ANOS} + {RREO_CURRENT_YEAR} 12 meses")
+    serie, ok_serie = safely("indicadores", lambda: indicadores.serie(
+        SERIE_ANOS, RREO_CURRENT_YEAR, RREO_CURRENT_BIM, DEFAULT_RGF_QUAD), [])
+    radar_rows, ok_radar = safely("radar", lambda: radar.load(RADAR_ANO), [])
+    bloco_ind = None
+    if ok_serie:
+        linhas = []
+        for grupo, chave, nome, unidade, sentido, limite, fonte, nota in INDICADORES:
+            valores = []
+            for p in serie:
+                v = p["ind"].get(chave)
+                if v is not None and unidade == "bi":
+                    v = round(v / 1e9, 2)
+                valores.append(v)
+            comp = radar.comparar(radar_rows, UF, chave, sentido == "maior") if ok_radar else None
+            linhas.append({"grupo": grupo, "chave": chave, "nome": nome, "unidade": unidade,
+                           "sentido": sentido, "limite": limite, "fonte": fonte, "nota": nota,
+                           "valores": valores, "estados": comp})
+        bloco_ind = {
+            "periodos": [{"periodo": p["periodo"], "rotulo": p["rotulo"], "parcial": p["parcial"],
+                          "rreo": p["rreo"], "rgf": p["rgf"]} for p in serie],
+            "radar_ano": RADAR_ANO if ok_radar else None,
+            "linhas": linhas,
+        }
+        sources["indicadores"] = "siconfi-rreo+rgf"
+        if ok_radar:
+            sources["indicadores.estados"] = "radar-fiscal-estados"
+    if ok_radar:
+        sheets["investimentos"] = radar.investimentos(radar_rows)
+        sources["investimentos"] = f"radar-fiscal-estados ({RADAR_ANO})"
+        mt_inv = next((r for r in sheets["investimentos"] if r["estado"] == UF), None)
+        if mt_inv:
+            update_kpi(kpis, "investimento_rcl", sub=f"{mt_inv['ranking']}º lugar no Brasil em {RADAR_ANO}")
+
     # ---- Compose final data.json ----
     data = {
         "_meta": {
@@ -391,6 +462,7 @@ def build():
         "capag_historico": sheets.get("capag_historico", []),
         "pessoal": pessoal,
         "clp_ranking": sheets.get("clp_ranking", []),
+        "indicadores": bloco_ind,
     }
 
     with open(OUTPUT, "w", encoding="utf-8") as f:
