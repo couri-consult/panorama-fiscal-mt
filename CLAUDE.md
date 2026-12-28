@@ -24,8 +24,9 @@ Pasta do projeto: `Meu Drive/trabalho/projetos/fipe-mato-grosso` (no Windows do 
 | `05-minutas-atos-normativos/` | `1uOkyBKNEBxjdNbbLiyRZbhjM3sA1Ia7N` |
 | `01-plano-de-trabalho/Plano_trabalho_LQF_MT_v2.docx`: excerto do plano de trabalho (versão vigente) | `112BCw3Dux6Re2V6ydJUXw4IhMSuJ5nga` |
 | `02-survey/Questionario.docx`: questionário original do **Piauí** | `1GaZvF5TD1Wqiu7ir4LMzULUiXgDmZ01s` |
-| `02-survey/Nota_avaliacao_survey_PI_para_MT.docx`: avaliação crítica da survey do PI | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E` |
-| `02-survey/Questionario_MT_v0.docx`: questionário MT, versão preliminar | `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz` |
+| `02-survey/Nota_avaliacao_survey_PI_para_MT_v1.docx`: avaliação crítica da survey do PI (versão vigente) | `1KBe2h-3KT1olhXMC8JoPUizbtRIYpQzv` |
+| `02-survey/Questionario_MT_v1.docx`: questionário MT (versão vigente) | `1PUSvnJ1KtZfoYM910pO-BqgSl5YtuKkg` |
+| `02-survey/` versões v0 da nota e do questionário (histórico; superadas) | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E`, `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz` |
 
 Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0OlK7uVNr3AU8U4A_gR`). A última minuta da LQF do Piauí no Drive é `Minuta_v25ABR25.docx` (ID `14UYQjRJDO4sFri65FpLHK1grjsdCJAFF`). O texto aprovado (LC 315/2025) pode ter diferenças.
 
@@ -38,10 +39,11 @@ A raiz da pasta do Drive tem um `CLAUDE.md` espelho (ID `1eJCZ_tCGWEij1c5iY0JJTL
 **Dez/2026, plano de trabalho:** excerto do plano de trabalho para a FIPE, só da etapa do PLC, na versão v2 (o consultor fez a v1 sobre a v0 do Claude). Prevê 12 semanas e 3 produtos: P1 diagnóstico e diretrizes (semana 5), P2 minuta preliminar com nota técnica (semana 8), P3 versão final, subsídios para a exposição de motivos e lista de atos a regulamentar (semana 12). Interação remota com reuniões quinzenais e, **se necessário, no máximo uma** missão a Cuiabá. **Sem matriz formal de alternativas de desenho:** as alternativas são discutidas ao longo do processo. **Sem grupo técnico formal:** a interlocução é pelo ponto focal. Faltam a data de início e o nome do ponto focal.
 
 **Dez/2026, etapa 02 (survey):**
-- Feita a avaliação da survey do Piauí. Principais achados: a survey do PI não perguntou sobre os dispositivos centrais que entraram na lei (meta de resultado corrente, limites por Poder, âncora CAPAG, cláusula de escape); a revisão de gastos ficou subdimensionada (3 perguntas); havia perguntas factuais e contextos opinativos; faltava o lado da receita.
-- Questionário MT v0: 27 perguntas em 8 temas (13 prioritárias, marcadas com ★) e um anexo com a lista de documentos. Aguarda revisão do consultor.
-- **Pendências [verificar] no v0:** referência e vigência do teto de gastos estadual de 2017; nome do sistema orçamentário (FIPLAN); divisão de funções SEFAZ × SEPLAG; situação de FETHAB e FEEF diante da EC 132/2023; nome dos programas de benefícios fiscais (PRODEIC); instância colegiada de gestão fiscal; secretaria responsável pelos investimentos.
-- **Decisões em aberto:** a LQF é produto formal no termo de referência da FIPE?; enviar a survey antes ou depois da posse (jan/2027)?; testar opções de desenho da lei já na survey?; incluir autoavaliação de maturidade?
+- **A survey serve só à minuta do PLC**, não à metodologia de revisão de gastos. A revisão de gastos entra na medida do que a lei precisa decidir (experiências anteriores, governança, o que fica na lei ou no decreto). Perguntas operacionais (dados, capacidade, áreas candidatas, incentivos) ficam para a FIPE propor nas etapas seguintes.
+- Feita a avaliação da survey do Piauí (nota v1). Principais achados: a survey do PI não perguntou sobre os dispositivos centrais que entraram na lei (meta de resultado corrente, limites por Poder, âncora CAPAG, cláusula de escape); havia perguntas factuais e contextos opinativos; faltava o lado da receita.
+- Questionário MT v1: 24 perguntas em 8 temas (11 prioritárias, marcadas com ★) e um anexo com a lista de documentos. Aguarda revisão do consultor, que vai trabalhar sobre a v1. (A v0 tinha 27 perguntas e 14 prioritárias.)
+- **Pendências [verificar] na v1:** referência e vigência do teto de gastos estadual de 2017; nome do sistema orçamentário (FIPLAN); divisão de funções SEFAZ × SEPLAG; situação de FETHAB e FEEF diante da EC 132/2023; nome dos programas de benefícios fiscais (PRODEIC); instância colegiada de gestão fiscal; secretaria responsável pelos investimentos.
+- **Decisões em aberto:** enviar a survey antes ou depois da posse (jan/2027)?; testar opções de desenho da lei já na survey?; incluir autoavaliação de maturidade?
 
 ## Como manter este arquivo
 
