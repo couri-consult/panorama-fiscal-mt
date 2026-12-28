@@ -5,9 +5,9 @@ Este repositório (painel **Panorama Fiscal de Mato Grosso**) é **uma peça de 
 ## O projeto
 
 - **Cliente/contexto:** projeto da FIPE de apoio ao Estado de Mato Grosso na construção de uma **metodologia de revisão de gastos** (spending review).
-- **Etapa do consultor:** etapa preliminar, para elaborar uma **Lei de Qualidade Fiscal (LQF)** para MT, que servirá de base legal para a revisão de gastos.
-- **Referência:** projeto semelhante feito para o **Piauí em 2025** (consultoria BID), que resultou numa minuta de LQF. A orientação é **inspirar-se no Piauí sem mimetismo**: MT tem situação fiscal muito diferente (CAPAG A+, pessoal em cerca de 37,5% da RCL, investimento alto, receita sensível a commodities, reforma tributária, novo mandato em jan/2027).
-- **Método:** (1) survey/questionário com SEFAZ, SEPLAG e outros órgãos → (2) entrevistas → (3) panorama fiscal → (4) apresentações → (5) minutas de atos normativos.
+- **Papel do consultor:** atua numa etapa anterior à metodologia, que é a **elaboração da minuta do Projeto de Lei Complementar (PLC) de Qualidade Fiscal** de MT. A lei servirá de base legal para a revisão de gastos. Talvez atue depois na minuta do **decreto que institui a política de revisão de gastos**, mas isso não está garantido. A metodologia de revisão de gastos em si não é escopo dele.
+- **Referência:** projeto semelhante feito para o **Piauí em 2025** (consultoria BID), que resultou na **Lei Complementar estadual nº 315/2025** (Lei de Qualidade Fiscal do Piauí). A orientação é **inspirar-se no Piauí sem mimetismo**: MT tem situação fiscal muito diferente (CAPAG A+, pessoal em cerca de 37,5% da RCL, investimento alto, receita sensível a commodities, reforma tributária, novo mandato em jan/2027).
+- **Método (plano de trabalho):** levantamento documental e de dados → survey → entrevistas → diagnóstico e diretrizes → minuta preliminar → apresentação e validação → consolidação final.
 
 ## Onde estão os arquivos (Google Drive)
 
@@ -22,17 +22,20 @@ Pasta do projeto: `Meu Drive/trabalho/projetos/fipe-mato-grosso` (no Windows do 
 | `03-panorama-fiscal/` | `1DBD4NhF74BsBnP2WRwcJbcpWzH0n3JdM` |
 | `04-apresentacoes/` | `1ctLP2-sTgjzFHApeBZHVLEQCS8P8NKEi` |
 | `05-minutas-atos-normativos/` | `1uOkyBKNEBxjdNbbLiyRZbhjM3sA1Ia7N` |
+| `01-plano-de-trabalho/Plano_trabalho_LQF_MT_v2.docx`: excerto do plano de trabalho (versão vigente) | `112BCw3Dux6Re2V6ydJUXw4IhMSuJ5nga` |
 | `02-survey/Questionario.docx`: questionário original do **Piauí** | `1GaZvF5TD1Wqiu7ir4LMzULUiXgDmZ01s` |
 | `02-survey/Nota_avaliacao_survey_PI_para_MT.docx`: avaliação crítica da survey do PI | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E` |
 | `02-survey/Questionario_MT_v0.docx`: questionário MT, versão preliminar | `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz` |
 
-Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0OlK7uVNr3AU8U4A_gR`). A minuta da LQF do Piauí mais recente é `Minuta_v25ABR25.docx` (ID `14UYQjRJDO4sFri65FpLHK1grjsdCJAFF`).
+Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0OlK7uVNr3AU8U4A_gR`). A última minuta da LQF do Piauí no Drive é `Minuta_v25ABR25.docx` (ID `14UYQjRJDO4sFri65FpLHK1grjsdCJAFF`). O texto aprovado (LC 315/2025) pode ter diferenças.
 
 Se um ID deixar de funcionar, procure pelo nome da pasta com a busca do Drive.
 
 A raiz da pasta do Drive tem um `CLAUDE.md` espelho (ID `1eJCZ_tCGWEij1c5iY0JJTLU0i4-Dveva`), para sessões abertas no PC do consultor nessa pasta. Ele só aponta para este repositório: não há cópia local do repositório, e os dados são lidos direto do GitHub. O briefing completo fica apenas aqui. Se a estrutura do projeto mudar, proponha também a atualização do espelho.
 
 ## Estado atual
+
+**Dez/2026, plano de trabalho:** excerto do plano de trabalho para a FIPE, só da etapa do PLC, na versão v2 (o consultor fez a v1 sobre a v0 do Claude). Prevê 12 semanas e 3 produtos: P1 diagnóstico e diretrizes (semana 5), P2 minuta preliminar com nota técnica (semana 8), P3 versão final, subsídios para a exposição de motivos e lista de atos a regulamentar (semana 12). Interação remota com reuniões quinzenais e, **se necessário, no máximo uma** missão a Cuiabá. **Sem matriz formal de alternativas de desenho:** as alternativas são discutidas ao longo do processo. **Sem grupo técnico formal:** a interlocução é pelo ponto focal. Faltam a data de início e o nome do ponto focal.
 
 **Dez/2026, etapa 02 (survey):**
 - Feita a avaliação da survey do Piauí. Principais achados: a survey do PI não perguntou sobre os dispositivos centrais que entraram na lei (meta de resultado corrente, limites por Poder, âncora CAPAG, cláusula de escape); a revisão de gastos ficou subdimensionada (3 perguntas); havia perguntas factuais e contextos opinativos; faltava o lado da receita.
