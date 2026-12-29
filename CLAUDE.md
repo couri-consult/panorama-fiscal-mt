@@ -25,8 +25,12 @@ Pasta do projeto: `Meu Drive/trabalho/projetos/fipe-mato-grosso` (no Windows do 
 | `01-plano-de-trabalho/Plano_trabalho_LQF_MT_v2.docx`: excerto do plano de trabalho (versão vigente) | `112BCw3Dux6Re2V6ydJUXw4IhMSuJ5nga` |
 | `02-survey/Questionario.docx`: questionário original do **Piauí** | `1GaZvF5TD1Wqiu7ir4LMzULUiXgDmZ01s` |
 | `02-survey/Nota_avaliacao_survey_PI_para_MT_v1.docx`: avaliação crítica da survey do PI (versão vigente) | `1KBe2h-3KT1olhXMC8JoPUizbtRIYpQzv` |
-| `02-survey/Questionario_MT_v1.docx`: questionário MT (versão vigente) | `1PUSvnJ1KtZfoYM910pO-BqgSl5YtuKkg` |
-| `02-survey/` versões v0 da nota e do questionário (histórico; superadas) | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E`, `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz` |
+| `02-survey/Questionario_MT_v2.docx`: questionário MT (versão vigente) | `1lAaAKjWEVbRDoI9lMOvLL-lzJiP9SKqF` |
+| `02-survey/` versões anteriores (histórico; superadas): nota v0, questionário v0 e v1 | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E`, `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz`, `1PUSvnJ1KtZfoYM910pO-BqgSl5YtuKkg` |
+| `02-survey/` documentos enviados pela SEPLAG-MT (dez/2026): PLC 63/2026 (âncora fiscal) | `1j9nr2-_wHj5H4HOKsyazDUupx_HQgS-Z` |
+| idem: LC 614/2019 (LRF estadual) | `13obNKyp5UgDurnlSpVbu0wwoHYfjnY8s` |
+| idem: PLC 61/2026 (estrutura do Executivo) e LC 612/2019 | `1xCAyNJvHMFEgwIJwgQ3vKWvUvqvENyRY`, `1t54lvO5mu16Qd7vGWxG190DtujYSunWt` |
+| idem: outros documentos internos do Estado (metodologias em implantação). **Não descrever neste arquivo, que é público; ler direto na pasta.** | — |
 
 Material do Piauí: `Meu Drive/.../consultoria-bid/piaui` (ID `1CyOgz-kaBgfOb0OlK7uVNr3AU8U4A_gR`). A última minuta da LQF do Piauí no Drive é `Minuta_v25ABR25.docx` (ID `14UYQjRJDO4sFri65FpLHK1grjsdCJAFF`). O texto aprovado (LC 315/2025) pode ter diferenças.
 
@@ -41,8 +45,31 @@ A raiz da pasta do Drive tem um `CLAUDE.md` espelho (ID `1eJCZ_tCGWEij1c5iY0JJTL
 **Dez/2026, etapa 02 (survey):**
 - **A survey serve só à minuta do PLC**, não à metodologia de revisão de gastos. A revisão de gastos entra na medida do que a lei precisa decidir (experiências anteriores, governança, o que fica na lei ou no decreto). Perguntas operacionais (dados, capacidade, áreas candidatas, incentivos) ficam para a FIPE propor nas etapas seguintes.
 - Feita a avaliação da survey do Piauí (nota v1). Principais achados: a survey do PI não perguntou sobre os dispositivos centrais que entraram na lei (meta de resultado corrente, limites por Poder, âncora CAPAG, cláusula de escape); havia perguntas factuais e contextos opinativos; faltava o lado da receita.
-- Questionário MT v1: 24 perguntas em 8 temas (11 prioritárias, marcadas com ★) e um anexo com a lista de documentos. Aguarda revisão do consultor, que vai trabalhar sobre a v1. (A v0 tinha 27 perguntas e 14 prioritárias.)
-- **Pendências [verificar] na v1:** referência e vigência do teto de gastos estadual de 2017; nome do sistema orçamentário (FIPLAN); divisão de funções SEFAZ × SEPLAG; situação de FETHAB e FEEF diante da EC 132/2023; nome dos programas de benefícios fiscais (PRODEIC); instância colegiada de gestão fiscal; secretaria responsável pelos investimentos.
+- **Documentos da SEPLAG (dez/2026) mudam o quadro:**
+  - O **PLC 63/2026** (substitutivo de 16/12/2026) altera a LC 614/2019 e cria a âncora fiscal. Ela inclui:
+    - despesa corrente ≤ 85% da receita corrente, com alerta em 82%;
+    - investimento com recursos próprios ≥ 15% da RCL e dívida ≤ 20% da RCL;
+    - preservação da CAPAG, gatilhos do art. 167-A e cláusulas de escape;
+    - correção prevista só para o Executivo.
+
+    Apuração a partir de 2027. Ou seja, o núcleo de regras da LQF do Piauí está indo para a LRF estadual.
+  - O **PLC 61/2026** (vigência em 01/01/2027) distribui funções de qualidade do gasto:
+    - o CONDES, com deliberações vinculantes, cuida da carteira de investimentos e das diretrizes de gasto;
+    - a SEGOV propõe a revisão ou extinção de programas;
+    - a SEFAZ identifica ineficiências e gere o sistema de investimentos.
+  - O orçamento é da SEFAZ; a SEPLAG cuida do PLP, do PPA e do PTA.
+  - O Estado tem metodologias de gestão do investimento público e de orçamento por resultados em implantação. Os detalhes estão nos documentos internos da pasta 02-survey, que não devem ser resumidos aqui, porque este repositório é público. Um deles é confidencial e não deve ser citado pelo nome em documentos para o Estado.
+  - **Leitura:** a LQF tende a ser uma lei-quadro (médio prazo, investimento, avaliação, revisão de gastos) que remete às regras da LC 614, mas isso está em aberto.
+- Questionário MT v2 (sobre a v1 do consultor): 25 perguntas, 12 prioritárias. Tem uma seção "Ponto de partida" com as iniciativas em curso e uma nova pergunta sobre a relação com a LC 614 e o PLC 63. Perguntas reescritas sobre âncora, renúncia, médio prazo, papéis na revisão de gastos, GIP e CONDES. A nota de avaliação continua na v1 e está desatualizada (fala em 24 perguntas).
+- **Pendências [verificar] na v2:**
+  - situação dos PLCs 61 e 63 na Assembleia Legislativa;
+  - vigência do limite de despesas da EC 81/2017;
+  - existência da antiga Câmara Fiscal;
+  - FETHAB e FEEF diante da EC 132/2023;
+  - programas de benefícios fiscais (PRODEIC);
+  - gabinetes do Tema 1.
+
+  As duas primeiras devem ir ao ponto focal antes do envio.
 - **Decisões em aberto:** enviar a survey antes ou depois da posse (jan/2027)?; testar opções de desenho da lei já na survey?; incluir autoavaliação de maturidade?
 
 ## Como manter este arquivo
