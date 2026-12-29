@@ -25,8 +25,8 @@ Pasta do projeto: `Meu Drive/trabalho/projetos/fipe-mato-grosso` (no Windows do 
 | `01-plano-de-trabalho/Plano_trabalho_LQF_MT_v2.docx`: excerto do plano de trabalho (versão vigente) | `112BCw3Dux6Re2V6ydJUXw4IhMSuJ5nga` |
 | `02-survey/Questionario.docx`: questionário original do **Piauí** | `1GaZvF5TD1Wqiu7ir4LMzULUiXgDmZ01s` |
 | `02-survey/Nota_avaliacao_survey_PI_para_MT_v1.docx`: avaliação crítica da survey do PI (versão vigente) | `1KBe2h-3KT1olhXMC8JoPUizbtRIYpQzv` |
-| `02-survey/Questionario_MT_v2.docx`: questionário MT (versão vigente) | `1lAaAKjWEVbRDoI9lMOvLL-lzJiP9SKqF` |
-| `02-survey/` versões anteriores (histórico; superadas): nota v0, questionário v0 e v1 | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E`, `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz`, `1PUSvnJ1KtZfoYM910pO-BqgSl5YtuKkg` |
+| `02-survey/Questionario_MT_v4.docx`: questionário MT (versão vigente) | `19_wdmPj1e_GMDjMyldx9kC23druSnXaJ` |
+| `02-survey/` versões anteriores (histórico; superadas): nota v0, questionário v0, v1, v2 e v3 | `1j78jK7onpY_D9tRT8j_UX1fiCvjTNh2E`, `1Ej4DarZjBrlm-t-CPQGEyTNSTAR9NCRz`, `1PUSvnJ1KtZfoYM910pO-BqgSl5YtuKkg`, `1lAaAKjWEVbRDoI9lMOvLL-lzJiP9SKqF`, `17-gLhrZhZC___v0MIpdQpIlnWiH7J1sM` |
 | `02-survey/` documentos enviados pela SEPLAG-MT (dez/2026): PLC 63/2026 (âncora fiscal) | `1j9nr2-_wHj5H4HOKsyazDUupx_HQgS-Z` |
 | idem: LC 614/2019 (LRF estadual) | `13obNKyp5UgDurnlSpVbu0wwoHYfjnY8s` |
 | idem: PLC 61/2026 (estrutura do Executivo) e LC 612/2019 | `1xCAyNJvHMFEgwIJwgQ3vKWvUvqvENyRY`, `1t54lvO5mu16Qd7vGWxG190DtujYSunWt` |
@@ -61,15 +61,7 @@ A raiz da pasta do Drive tem um `CLAUDE.md` espelho (ID `1eJCZ_tCGWEij1c5iY0JJTL
   - O Estado tem metodologias de gestão do investimento público e de orçamento por resultados em implantação. Os detalhes estão nos documentos internos da pasta 02-survey, que não devem ser resumidos aqui, porque este repositório é público. Um deles é confidencial e não deve ser citado pelo nome em documentos para o Estado.
   - **Leitura:** a LQF tende a ser uma lei-quadro (médio prazo, investimento, avaliação, revisão de gastos) que remete às regras da LC 614, mas isso está em aberto.
 - Questionário MT v2 (sobre a v1 do consultor): 25 perguntas, 12 prioritárias. Tem uma seção "Ponto de partida" com as iniciativas em curso e uma nova pergunta sobre a relação com a LC 614 e o PLC 63. Perguntas reescritas sobre âncora, renúncia, médio prazo, papéis na revisão de gastos, GIP e CONDES. A nota de avaliação continua na v1 e está desatualizada (fala em 24 perguntas).
-- **Pendências [verificar] na v2:**
-  - situação dos PLCs 61 e 63 na Assembleia Legislativa;
-  - vigência do limite de despesas da EC 81/2017;
-  - existência da antiga Câmara Fiscal;
-  - FETHAB e FEEF diante da EC 132/2023;
-  - programas de benefícios fiscais (PRODEIC);
-  - gabinetes do Tema 1.
-
-  As duas primeiras devem ir ao ponto focal antes do envio.
+- Questionário MT v3 (revisão do consultor sobre a v2): texto considerado pronto e colchetes [verificar] removidos. A v4 só tira a linha de versão que falava em colchetes e uma quebra de página forçada antes da pergunta final. Tem 23 perguntas e 7 páginas.
 - **Decisões em aberto:** enviar a survey antes ou depois da posse (jan/2027)?; testar opções de desenho da lei já na survey?; incluir autoavaliação de maturidade?
 
 ## Como manter este arquivo
